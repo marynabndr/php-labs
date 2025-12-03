@@ -1,0 +1,320 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+.wrapper {
+    display: grid;
+    grid-template-areas: 
+        "menu menu menu"
+        "block2 block3 block4"
+        "block2 block3 block5"
+        "block2 footer footer";
+    grid-template-columns: 1fr 2fr 1fr;
+    grid-template-rows: 100px auto auto 100px;
+    min-height: 100vh;
+}
+
+
+.block-x {
+    position: absolute;
+    top: 25px; 
+    left: 100px; 
+    background: white;
+    padding: 5px; 
+    z-index: 10;
+    height: 40px; 
+    display: flex;
+    align-items: center;
+}
+
+.block-x h1 {
+    margin: 0;
+    font-size: 25px; 
+}
+
+.block1 {
+    grid-area: menu;
+    background: #c7d8f5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100px;
+}
+
+.block1 ul {
+    display: flex;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 30px;
+}
+
+.block1 a {
+    text-decoration: none;
+    color: black;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.block2 {
+    grid-area: block2;
+    background: #e1ecd9;
+    padding: 10px;
+    align-self: stretch;
+}
+
+.block3 {
+    grid-area: block3;
+    background: white;
+    padding: 10px;
+    border: 1px solid #ccc;
+}
+
+.block3 img {
+    width: 65%;
+    height: auto;
+    border-radius: 5px;
+}
+
+.block4 {
+    grid-area: block4;
+    background: #e1ecd9;
+    padding: 10px;
+}
+
+.block5 {
+    grid-area: block5;
+    background: #f6e4d5;
+    padding: 10px;
+}
+
+.block-y {
+    grid-area: footer; 
+    background: white;
+    padding: 5px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-self: start; 
+    margin-left: 30px; 
+    z-index: 10;
+    position: relative;
+}
+
+.block-y h2 {
+    margin: 0;
+    font-size: 14px; 
+    white-space: nowrap;
+}
+
+.block6 {
+    grid-area: footer;
+    background: #c7d8f5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100px;
+}
+
+.collapse-item-builder {
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    padding: 10px;
+    border-radius: 5px;
+}
+.collapse-item-builder input[type="text"],
+.collapse-item-builder textarea {
+    width: 95%; 
+    padding: 8px;
+    margin-bottom: 5px;
+    display: block;
+}
+#add-item-btn {
+    background-color: #007bff;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+    margin-right: 10px;
+}
+#save-btn {
+    background-color: #28a745;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+}
+#status-message {
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+
+.collapse-toggle {
+    background-color: #f7f7f7;
+    color: #444;
+    cursor: pointer;
+    padding: 18px;
+    width: 100%;
+    border: none;
+    text-align: left;
+    outline: none;
+    font-size: 15px;
+    transition: 0.4s;
+    border-bottom: 1px solid #ddd;
+}
+.collapse-toggle:hover,
+.collapse-toggle.active {
+    background-color: #eee;
+}
+
+
+.collapse-toggle::after {
+    content: '\002B'; /* Знак Плюс (+) */
+    color: #777;
+    font-weight: bold;
+    float: right;
+    margin-left: 5px;
+}
+.collapse-toggle.active::after {
+    content: "\2212"; /* Знак Мінус (-) */
+}
+
+.collapse-content {
+    padding: 0 18px;
+    background-color: white;
+    overflow: hidden;
+    border-bottom: 1px solid #ddd;
+    /* 'display: none;' встановлюється через JS */
+}
+.collapse-content p {
+    padding: 15px 0;
+}
+
+
+/* Кнопка запуску всередині товару */
+.lab-control-panel {
+    background: #fff8e1; 
+    border: 1px solid #ffecb3;
+    padding: 15px;
+    margin: 15px 0;
+    border-radius: 5px;
+}
+
+.test-drive-btn {
+    background-color: #ff6b6b;
+    color: white;
+    padding: 12px 24px;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 4px;
+    transition: background 0.3s;
+    display: block;
+    width: 100%;
+}
+
+.test-drive-btn:hover {
+    background-color: #ee5253;
+}
+
+/* Таблиця результатів */
+.results-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    font-size: 13px;
+}
+.results-table th, .results-table td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: center;
+}
+.results-table th {
+    background-color: #f2f2f2;
+}
+
+
+.overlay {
+    display: none; 
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw; /* На весь екран */
+    height: 100vh;
+    background: rgba(0,0,0,0.8); /* Темне затемнення фону */
+    z-index: 99999; /* Поверх усього сайту */
+    justify-content: center;
+    align-items: center;
+}
+
+.overlay-content {
+    width: 80%;
+    height: 80%;
+    background: white;
+    display: flex;
+    flex-direction: column;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 0 20px rgba(255,255,255,0.2);
+}
+
+.sim-controls {
+    padding: 15px;
+    background: #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #ccc;
+}
+
+.sim-btn {
+    padding: 8px 16px;
+    cursor: pointer;
+    border: none;
+    font-weight: bold;
+    color: white;
+}
+.btn-start { background: #2ecc71; }
+.btn-stop { background: #f39c12; }
+.btn-reload { background: #3498db; }
+.btn-close { background: #e74c3c; }
+
+/* Кімната (Вигляд зверху) */
+.room-area {
+    flex-grow: 1;
+    position: relative;
+    background-color: #debb97; /* Колір дерева */
+    /* Імітація паркету CSS-ом */
+    background-image: 
+        linear-gradient(45deg, #d2a679 25%, transparent 25%, transparent 75%, #d2a679 75%, #d2a679),
+        linear-gradient(45deg, #d2a679 25%, transparent 25%, transparent 75%, #d2a679 75%, #d2a679);
+    background-size: 20px 20px;
+    background-position: 0 0, 10px 10px;
+    margin: 20px;
+    border: 5px solid #5d4037; /* Стіни */
+    overflow: hidden; /* Щоб меблі не вилітали */
+}
+
+/* Меблі */
+.furniture {
+    position: absolute;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 10px;
+    font-weight: bold;
+    border-radius: 50%; 
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+    border: 2px solid rgba(255,255,255,0.5);
+}
+
+.item-sofa { width: 50px; height: 50px; background: #e74c3c; }
+.item-table { width: 40px; height: 40px; background: #27ae60; }
